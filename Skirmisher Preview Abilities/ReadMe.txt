@@ -1,0 +1,1 @@
+﻿Skirmisher Preview Abilities lets you see which tile will be occupied by your opponent when using Justice or by your Skirmisher when using Wrath.
