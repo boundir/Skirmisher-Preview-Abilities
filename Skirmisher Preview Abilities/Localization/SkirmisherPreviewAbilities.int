@@ -1,0 +1,10 @@
+[SPA_MCMListener]
+PageTitle="Skirmisher Preview"
+GroupLabel="Destination tile"
+JusticeLabel="Justice"
+JusticeTooltip="Justice pulls the enemy to a tile next to the Skirmisher. Preview shows that tile; Choose also lets you pick it among the valid tiles."
+WrathLabel="Wrath"
+WrathTooltip="Wrath grapples the Skirmisher to a tile next to the enemy. Preview shows that tile; Choose also lets you pick it among the valid tiles."
+ModeOff="Off"
+ModePreview="Preview"
+ModeChoose="Preview and choose"
