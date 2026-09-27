@@ -72,3 +72,7 @@ Plugins/*/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# ModBuddy per-user state
+*.XCOM_suo
+*.XCOM_sln
