@@ -2,8 +2,8 @@ class SPA_TargetingMethod_Wrath extends SPA_TargetingMethod_Base;
 
 function ReadSettings()
 {
-	PreviewEnabled = class'SPA_Settings'.static.IsPreviewEnabled(class'SPA_Settings'.default.WrathMode);
-	ChoiceEnabled = class'SPA_Settings'.static.IsChoiceEnabled(class'SPA_Settings'.default.WrathMode);
+	PreviewEnabled = class'SPA_Settings'.static.IsPreviewEnabled(class'SPA_Settings'.static.GetWrathMode());
+	ChoiceEnabled = class'SPA_Settings'.static.IsChoiceEnabled(class'SPA_Settings'.static.GetWrathMode());
 }
 
 function bool ComputeDefaultTile(XComGameState_Unit Shooter, XComGameState_Unit Target, out TTile Tile)

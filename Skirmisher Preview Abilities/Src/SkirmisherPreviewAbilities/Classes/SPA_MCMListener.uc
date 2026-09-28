@@ -12,6 +12,9 @@ var localized string ModeOff;
 var localized string ModePreview;
 var localized string ModeChoose;
 
+var name PendingJusticeMode;
+var name PendingWrathMode;
+
 event OnInit(UIScreen Screen)
 {
 	`MCM_API_Register(Screen, BuildPage);
@@ -23,6 +26,9 @@ simulated function BuildPage(MCM_API_Instance ConfigAPI, int GameMode)
 	local MCM_API_SettingsGroup Group;
 	local array<string> ModeLabels;
 
+	PendingJusticeMode = class'SPA_Settings'.static.GetJusticeMode();
+	PendingWrathMode = class'SPA_Settings'.static.GetWrathMode();
+
 	ModeLabels.AddItem(default.ModeOff);
 	ModeLabels.AddItem(default.ModePreview);
 	ModeLabels.AddItem(default.ModeChoose);
@@ -32,8 +38,8 @@ simulated function BuildPage(MCM_API_Instance ConfigAPI, int GameMode)
 	Page.SetSaveHandler(OnSave);
 
 	Group = Page.AddGroup('SPA_Modes', default.GroupLabel);
-	Group.AddDropdown('JusticeMode', default.JusticeLabel, default.JusticeTooltip, ModeLabels, ModeToLabel(class'SPA_Settings'.default.JusticeMode), SaveJusticeMode);
-	Group.AddDropdown('WrathMode', default.WrathLabel, default.WrathTooltip, ModeLabels, ModeToLabel(class'SPA_Settings'.default.WrathMode), SaveWrathMode);
+	Group.AddDropdown('JusticeMode', default.JusticeLabel, default.JusticeTooltip, ModeLabels, ModeToLabel(PendingJusticeMode), SaveJusticeMode);
+	Group.AddDropdown('WrathMode', default.WrathLabel, default.WrathTooltip, ModeLabels, ModeToLabel(PendingWrathMode), SaveWrathMode);
 
 	Page.ShowSettings();
 }
@@ -68,17 +74,18 @@ simulated function name LabelToMode(string Label)
 
 simulated function SaveJusticeMode(MCM_API_Setting Setting, string Value)
 {
-	class'SPA_Settings'.default.JusticeMode = LabelToMode(Value);
+	PendingJusticeMode = LabelToMode(Value);
 }
 
 simulated function SaveWrathMode(MCM_API_Setting Setting, string Value)
 {
-	class'SPA_Settings'.default.WrathMode = LabelToMode(Value);
+	PendingWrathMode = LabelToMode(Value);
 }
 
 simulated function OnSave(MCM_API_SettingsPage Page)
 {
-	class'SPA_Settings'.static.StaticSaveConfig();
+	class'SPA_Settings'.static.SaveModes(PendingJusticeMode, PendingWrathMode);
+	`log("Saved JusticeMode=" $ PendingJusticeMode $ " WrathMode=" $ PendingWrathMode $ " ConfigVersion=" $ class'SPA_Settings'.default.ConfigVersion,, 'SkirmisherPreviewAbilities');
 }
 
 defaultproperties

@@ -53,5 +53,6 @@
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Wrath.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TemplateAccess.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TileHelper.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Defaults.uc" />
   </ItemGroup>
 </Project>
