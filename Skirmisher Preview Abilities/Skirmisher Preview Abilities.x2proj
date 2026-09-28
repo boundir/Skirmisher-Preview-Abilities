@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Default" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Guid>6c8dba7b-94ca-468c-aa80-1411ab056e66</Guid>
@@ -8,14 +8,20 @@
     <AssemblyName>Skirmisher Preview Abilities</AssemblyName>
     <RootNamespace>Skirmisher Preview Abilities</RootNamespace>
   </PropertyGroup>
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
+    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
+    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
   <ItemGroup>
     <Folder Include="Config\" />
     <Folder Include="Localization\" />
     <Folder Include="Src\" />
     <Folder Include="Src\SkirmisherPreviewAbilities\" />
     <Folder Include="Src\SkirmisherPreviewAbilities\Classes\" />
-  </ItemGroup>
-  <ItemGroup>
+    <Folder Include="Src\ModConfigMenuAPI" />
+    <Folder Include="Src\ModConfigMenuAPI\Classes" />
     <Content Include="ReadMe.txt" />
     <Content Include="ModPreview.jpg" />
     <Content Include="Config\XComEditor.ini" />
@@ -24,11 +30,28 @@
     <Content Include="Config\XComSkirmisherPreviewAbilities.ini" />
     <Content Include="Localization\SkirmisherPreviewAbilities.int" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\X2DLCInfo_SkirmisherPreviewAbilities.uc" />
+    <Content Include="Src\ModConfigMenuAPI\MCM_API_CfgHelpers.uci" />
+    <Content Include="Src\ModConfigMenuAPI\MCM_API_Includes.uci" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Button.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Checkbox.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Dropdown.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Instance.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Label.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Setting.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_SettingsGroup.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_SettingsPage.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Slider.uc" />
+    <Content Include="Src\ModConfigMenuAPI\Classes\MCM_API_Spinner.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Actor_TilePuck.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Effect_GetOverHere.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Effect_GetOverThere.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_MCMListener.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Settings.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Base.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Justice.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Wrath.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TemplateAccess.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TileHelper.uc" />
   </ItemGroup>
-  <PropertyGroup>
-    <SolutionRoot>$(MSBuildProjectDirectory)\..\</SolutionRoot>
-    <ScriptsDir>$(SolutionRoot).scripts\</ScriptsDir>
-    <BuildCommonRoot>$(ScriptsDir)X2ModBuildCommon\</BuildCommonRoot>
-  </PropertyGroup>
-  <Import Project="$(BuildCommonRoot)XCOM2.targets" />
 </Project>
