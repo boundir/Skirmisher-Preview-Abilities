@@ -9,6 +9,7 @@ var protected TTile SelectedTile;
 var protected array<TTile> Candidates;
 var protected XComGameState_Unit TargetState;
 var protected X2Camera_Midpoint FramingCamera;
+var protected SPA_Actor_SlashIndicator SlashIndicator;
 
 function Init(AvailableAction InAction, int NewTargetIndex)
 {
@@ -19,9 +20,24 @@ function Init(AvailableAction InAction, int NewTargetIndex)
 	{
 		Puck = `BATTLE.Spawn(class'SPA_Actor_TilePuck');
 		Puck.SetHidden(true);
+		Puck.UseMesh(GetPuckMeshPath());
+
+		if (ShowsSlashIndicator())
+		{
+			SlashIndicator = `BATTLE.Spawn(class'SPA_Actor_SlashIndicator');
+			SlashIndicator.SetHidden(true);
+		}
 	}
 
 	super.Init(InAction, NewTargetIndex);
+
+	`log("Targeting" @ Ability.GetMyTemplateName() @ "preview" @ PreviewEnabled @ "choice" @ ChoiceEnabled @ "puck" @ Puck @ "show icon" @ class'SPA_Defaults'.default.ShowAbilityIcon @ "mesh override '" $ GetPuckMeshPath() $ "'",, 'SkirmisherPreviewAbilities');
+
+	// Ability is only known after super.Init.
+	if (Puck != none && GetPuckMeshPath() == "" && class'SPA_Defaults'.default.ShowAbilityIcon)
+	{
+		Puck.UseAbilityIcon(Ability.GetMyTemplate().IconImage);
+	}
 
 	if (ChoiceEnabled)
 	{
@@ -122,16 +138,13 @@ function UpdateFramingCamera()
 
 function RefreshVisuals()
 {
-	if (Puck != none)
+	if (HasDefaultTile)
 	{
-		if (HasDefaultTile)
-		{
-			Puck.PlaceOnTile(SelectedTile);
-		}
-		else
-		{
-			Puck.SetHidden(true);
-		}
+		PlaceMarkers();
+	}
+	else
+	{
+		HideMarkers();
 	}
 
 	if (ChoiceEnabled && Candidates.Length > 0)
@@ -154,7 +167,43 @@ function Update(float DeltaTime)
 	if (GetCursorCandidate(CursorTile) && CursorTile != SelectedTile)
 	{
 		SelectedTile = CursorTile;
-		Puck.PlaceOnTile(SelectedTile);
+		PlaceMarkers();
+	}
+}
+
+function PlaceMarkers()
+{
+	if (Puck != none)
+	{
+		Puck.PlaceOnTile(SelectedTile, GetPuckFacingTile(), GetPuckYawOffset());
+	}
+
+	if (SlashIndicator != none && TargetState != none)
+	{
+		SlashIndicator.PlaceOn(TargetState.TileLocation, SelectedTile, TargetState.UnitSize);
+	}
+}
+
+function TTile GetPuckFacingTile()
+{
+	return UnitState.TileLocation;
+}
+
+function int GetPuckYawOffset()
+{
+	return class'SPA_Defaults'.default.JusticePuckYawOffset;
+}
+
+function HideMarkers()
+{
+	if (Puck != none)
+	{
+		Puck.SetHidden(true);
+	}
+
+	if (SlashIndicator != none)
+	{
+		SlashIndicator.SetHidden(true);
 	}
 }
 
@@ -221,10 +270,26 @@ function Canceled()
 		Puck = none;
 	}
 
+	if (SlashIndicator != none)
+	{
+		SlashIndicator.Destroy();
+		SlashIndicator = none;
+	}
+
 	super.Canceled();
 }
 
 function ReadSettings();
+
+function bool ShowsSlashIndicator()
+{
+	return false;
+}
+
+function string GetPuckMeshPath()
+{
+	return "";
+}
 
 function bool ComputeDefaultTile(XComGameState_Unit Shooter, XComGameState_Unit Target, out TTile Tile)
 {

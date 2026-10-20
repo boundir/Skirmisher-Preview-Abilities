@@ -22,6 +22,7 @@
     <Folder Include="Src\SkirmisherPreviewAbilities\Classes\" />
     <Folder Include="Src\ModConfigMenuAPI" />
     <Folder Include="Src\ModConfigMenuAPI\Classes" />
+    <Folder Include="ContentForCook" />
     <Content Include="ReadMe.txt" />
     <Content Include="ModPreview.jpg" />
     <Content Include="Config\XComEditor.ini" />
@@ -54,5 +55,8 @@
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TemplateAccess.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TileHelper.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Defaults.uc" />
+    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Actor_SlashIndicator.uc" />
+    <Content Include="ContentOptions.json" />
+    <Content Include="ContentForCook\SPA_PuckContent.upk" />
   </ItemGroup>
 </Project>

@@ -13,7 +13,7 @@ Write-Host "Sourcing $common"
 $builder = [BuildProject]::new("Skirmisher Preview Abilities", $srcDirectory, $sdkPath, $gamePath)
 
 # $builder.IncludeSrc("$srcDirectory\CustomSrc")
-# $builder.SetContentOptionsJsonFilename("ContentOptions.json")
+$builder.SetContentOptionsJsonFilename("ContentOptions.json")
 
 switch ($config)
 {
