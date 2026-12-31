@@ -13,9 +13,9 @@ var protected SPA_Actor_SlashIndicator SlashIndicator;
 
 function Init(AvailableAction InAction, int NewTargetIndex)
 {
-	ReadSettings();
+	PreviewEnabled = GetMode() != 'Off';
+	ChoiceEnabled = GetMode() == 'Choose';
 
-	// Spawned before super.Init because X2TargetingMethod_TopDown.Init already targets the first enemy.
 	if (PreviewEnabled)
 	{
 		Puck = `BATTLE.Spawn(class'SPA_Actor_TilePuck');
@@ -31,14 +31,6 @@ function Init(AvailableAction InAction, int NewTargetIndex)
 
 	super.Init(InAction, NewTargetIndex);
 
-	`log("Targeting" @ Ability.GetMyTemplateName() @ "preview" @ PreviewEnabled @ "choice" @ ChoiceEnabled @ "puck" @ Puck @ "show icon" @ class'SPA_Defaults'.default.ShowAbilityIcon @ "mesh override '" $ GetPuckMeshPath() $ "'",, 'SkirmisherPreviewAbilities');
-
-	// Ability is only known after super.Init.
-	if (Puck != none && GetPuckMeshPath() == "" && class'SPA_Defaults'.default.ShowAbilityIcon)
-	{
-		Puck.UseAbilityIcon(Ability.GetMyTemplate().IconImage);
-	}
-
 	if (ChoiceEnabled)
 	{
 		AOEMeshActor.InstancedMeshComponent.bTranslucentIgnoreFOW = true;
@@ -50,23 +42,20 @@ function Init(AvailableAction InAction, int NewTargetIndex)
 
 function DirectSetTarget(int TargetIndex)
 {
-	local XComGameStateHistory History;
-
 	super.DirectSetTarget(TargetIndex);
 
-	History = `XCOMHISTORY;
-	TargetState = XComGameState_Unit(History.GetGameStateForObjectID(GetTargetedObjectID()));
+	TargetState = XComGameState_Unit(`XCOMHISTORY.GetGameStateForObjectID(GetTargetedObjectID()));
 
 	Candidates.Length = 0;
 	HasDefaultTile = false;
 
-	if (TargetState != none && UnitState != none)
+	if (TargetState != none)
 	{
-		HasDefaultTile = ComputeDefaultTile(UnitState, TargetState, DefaultTile);
+		HasDefaultTile = ComputeDefaultTile(DefaultTile);
 
 		if (ChoiceEnabled)
 		{
-			ComputeCandidates(UnitState, TargetState, Candidates);
+			ComputeCandidates(Candidates);
 		}
 	}
 
@@ -75,11 +64,11 @@ function DirectSetTarget(int TargetIndex)
 	UpdateFramingCamera();
 }
 
-// Frames the shooter, the target and the landing tiles together.
 function UpdateFramingCamera()
 {
 	local XComWorldData World;
 	local Actor TargetActor;
+	local array<TTile> LandingTiles;
 	local TTile Tile;
 	local vector TilePosition;
 
@@ -109,21 +98,16 @@ function UpdateFramingCamera()
 
 	if (HasDefaultTile)
 	{
-		if (Candidates.Length > 0)
-		{
-			foreach Candidates(Tile)
-			{
-				TilePosition = World.GetPositionFromTileCoordinates(Tile);
+		LandingTiles = Candidates;
 
-				if (World.Volume.EncompassesPoint(TilePosition))
-				{
-					FramingCamera.AddFocusPoint(TilePosition, true);
-				}
-			}
-		}
-		else
+		if (LandingTiles.Length == 0)
 		{
-			TilePosition = World.GetPositionFromTileCoordinates(DefaultTile);
+			LandingTiles.AddItem(DefaultTile);
+		}
+
+		foreach LandingTiles(Tile)
+		{
+			TilePosition = World.GetPositionFromTileCoordinates(Tile);
 
 			if (World.Volume.EncompassesPoint(TilePosition))
 			{
@@ -184,16 +168,6 @@ function PlaceMarkers()
 	}
 }
 
-function TTile GetPuckFacingTile()
-{
-	return UnitState.TileLocation;
-}
-
-function int GetPuckYawOffset()
-{
-	return class'SPA_Defaults'.default.JusticePuckYawOffset;
-}
-
 function HideMarkers()
 {
 	if (Puck != none)
@@ -216,7 +190,7 @@ function bool GetCursorCandidate(out TTile CursorTile)
 	CursorLocation = `CURSOR.GetCursorFeetLocation();
 	CursorTile = World.GetTileCoordinatesFromPosition(CursorLocation);
 
-	return class'SPA_TileHelper'.static.ContainsTile(Candidates, CursorTile);
+	return class'Helpers'.static.FindTileInList(CursorTile, Candidates) != INDEX_NONE;
 }
 
 function bool AllowMouseConfirm()
@@ -279,21 +253,19 @@ function Canceled()
 	super.Canceled();
 }
 
-function ReadSettings();
-
 function bool ShowsSlashIndicator()
 {
 	return false;
 }
 
-function string GetPuckMeshPath()
-{
-	return "";
-}
+function name GetMode();
 
-function bool ComputeDefaultTile(XComGameState_Unit Shooter, XComGameState_Unit Target, out TTile Tile)
-{
-	return false;
-}
+function string GetPuckMeshPath();
 
-function ComputeCandidates(XComGameState_Unit Shooter, XComGameState_Unit Target, out array<TTile> OutCandidates);
+function TTile GetPuckFacingTile();
+
+function int GetPuckYawOffset();
+
+function bool ComputeDefaultTile(out TTile Tile);
+
+function ComputeCandidates(out array<TTile> OutCandidates);

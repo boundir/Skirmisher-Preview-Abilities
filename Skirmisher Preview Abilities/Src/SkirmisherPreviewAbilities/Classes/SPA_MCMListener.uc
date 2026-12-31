@@ -46,7 +46,7 @@ simulated function BuildPage(MCM_API_Instance ConfigAPI, int GameMode)
 
 simulated function string ModeToLabel(name Mode)
 {
-	switch (class'SPA_Settings'.static.NormalizeMode(Mode))
+	switch (Mode)
 	{
 		case 'Off':
 			return default.ModeOff;
@@ -85,7 +85,6 @@ simulated function SaveWrathMode(MCM_API_Setting Setting, string Value)
 simulated function OnSave(MCM_API_SettingsPage Page)
 {
 	class'SPA_Settings'.static.SaveModes(PendingJusticeMode, PendingWrathMode);
-	`log("Saved JusticeMode=" $ PendingJusticeMode $ " WrathMode=" $ PendingWrathMode $ " ConfigVersion=" $ class'SPA_Settings'.default.ConfigVersion,, 'SkirmisherPreviewAbilities');
 }
 
 defaultproperties

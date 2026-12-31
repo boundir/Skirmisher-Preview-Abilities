@@ -13,7 +13,7 @@ static function PatchJustice()
 	local SPA_Effect_GetOverHere NewEffect;
 	local int Index;
 
-	Template = FindTemplate('Justice');
+	Template = class'X2AbilityTemplateManager'.static.GetAbilityTemplateManager().FindAbilityTemplate('Justice');
 
 	if (Template == none)
 	{
@@ -24,7 +24,7 @@ static function PatchJustice()
 
 	Index = FindTargetEffectIndex(Template, class'X2Effect_GetOverHere');
 
-	if (Index < 0)
+	if (Index == INDEX_NONE)
 	{
 		return;
 	}
@@ -36,7 +36,7 @@ static function PatchJustice()
 	NewEffect.OverrideStopAnimName = VanillaEffect.OverrideStopAnimName;
 	NewEffect.RequireVisibleTile = VanillaEffect.RequireVisibleTile;
 
-	class'SPA_TemplateAccess'.static.ReplaceTargetEffect(Template, Index, NewEffect);
+	Template.AbilityTargetEffects[Index] = NewEffect;
 }
 
 static function PatchWrath()
@@ -46,7 +46,7 @@ static function PatchWrath()
 	local SPA_Effect_GetOverThere NewEffect;
 	local int Index;
 
-	Template = FindTemplate('SkirmisherVengeance');
+	Template = class'X2AbilityTemplateManager'.static.GetAbilityTemplateManager().FindAbilityTemplate('SkirmisherVengeance');
 
 	if (Template == none)
 	{
@@ -57,7 +57,7 @@ static function PatchWrath()
 
 	Index = FindTargetEffectIndex(Template, class'X2Effect_GetOverThere');
 
-	if (Index < 0)
+	if (Index == INDEX_NONE)
 	{
 		return;
 	}
@@ -66,21 +66,7 @@ static function PatchWrath()
 	NewEffect = new class'SPA_Effect_GetOverThere';
 	CopyEffectFields(VanillaEffect, NewEffect);
 
-	class'SPA_TemplateAccess'.static.ReplaceTargetEffect(Template, Index, NewEffect);
-}
-
-static function X2AbilityTemplate FindTemplate(name TemplateName)
-{
-	local X2AbilityTemplate Template;
-
-	Template = class'X2AbilityTemplateManager'.static.GetAbilityTemplateManager().FindAbilityTemplate(TemplateName);
-
-	if (Template == none)
-	{
-		`log("Ability template" @ TemplateName @ "not found, nothing patched",, 'SkirmisherPreviewAbilities');
-	}
-
-	return Template;
+	Template.AbilityTargetEffects[Index] = NewEffect;
 }
 
 static function int FindTargetEffectIndex(X2AbilityTemplate Template, class<X2Effect> EffectClass)
@@ -95,9 +81,9 @@ static function int FindTargetEffectIndex(X2AbilityTemplate Template, class<X2Ef
 		}
 	}
 
-	`log("No" @ EffectClass @ "target effect on" @ Template.DataName $ ", tile choice disabled for it",, 'SkirmisherPreviewAbilities');
+	`log("No" @ EffectClass @ "target effect on" @ Template.DataName $ ", another mod may have replaced it",, 'SkirmisherPreviewAbilities');
 
-	return -1;
+	return INDEX_NONE;
 }
 
 static function CopyEffectFields(X2Effect From, X2Effect To)

@@ -36,21 +36,6 @@ static function GetWrathCandidates(XComGameState_Unit Target, out array<TTile> C
 	CollectNeighborTiles(Target, true, Candidates);
 }
 
-static function bool ContainsTile(const out array<TTile> Tiles, const out TTile Tile)
-{
-	local TTile Candidate;
-
-	foreach Tiles(Candidate)
-	{
-		if (Candidate == Tile)
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
 static function bool FindChosenTile(const out array<TTile> Candidates, array<vector> TargetLocations, out TTile ChosenTile)
 {
 	local XComWorldData World;
@@ -63,7 +48,7 @@ static function bool FindChosenTile(const out array<TTile> Candidates, array<vec
 	{
 		Tile = World.GetTileCoordinatesFromPosition(TargetLocations[Index]);
 
-		if (ContainsTile(Candidates, Tile))
+		if (class'Helpers'.static.FindTileInList(Tile, Candidates) != INDEX_NONE)
 		{
 			ChosenTile = Tile;
 			return true;

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Guid>6c8dba7b-94ca-468c-aa80-1411ab056e66</Guid>
     <Name>Skirmisher Preview Abilities</Name>
-    <Description>Skirmisher Preview Abilities lets you see which tile will be occupied by your opponent when using Justice or by your Skirmisher when using Wrath.</Description>
+    <Description>Shows you which tile will be occupied by your opponent when using Justice, or by your Skirmisher when using Wrath. You can also choose that tile yourself.</Description>
     <SteamPublishID>0</SteamPublishID>
     <AssemblyName>Skirmisher Preview Abilities</AssemblyName>
     <RootNamespace>Skirmisher Preview Abilities</RootNamespace>
@@ -52,7 +52,6 @@
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Base.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Justice.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TargetingMethod_Wrath.uc" />
-    <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TemplateAccess.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_TileHelper.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Defaults.uc" />
     <Content Include="Src\SkirmisherPreviewAbilities\Classes\SPA_Actor_SlashIndicator.uc" />

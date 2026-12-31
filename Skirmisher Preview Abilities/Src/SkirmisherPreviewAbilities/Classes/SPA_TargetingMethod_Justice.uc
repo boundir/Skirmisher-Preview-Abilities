@@ -1,9 +1,8 @@
 class SPA_TargetingMethod_Justice extends SPA_TargetingMethod_Base;
 
-function ReadSettings()
+function name GetMode()
 {
-	PreviewEnabled = class'SPA_Settings'.static.IsPreviewEnabled(class'SPA_Settings'.static.GetJusticeMode());
-	ChoiceEnabled = class'SPA_Settings'.static.IsChoiceEnabled(class'SPA_Settings'.static.GetJusticeMode());
+	return class'SPA_Settings'.static.GetJusticeMode();
 }
 
 function string GetPuckMeshPath()
@@ -11,12 +10,22 @@ function string GetPuckMeshPath()
 	return class'SPA_Defaults'.default.JusticePuckMesh;
 }
 
-function bool ComputeDefaultTile(XComGameState_Unit Shooter, XComGameState_Unit Target, out TTile Tile)
+function TTile GetPuckFacingTile()
 {
-	return class'SPA_TileHelper'.static.GetJusticeDefaultTile(Shooter, Target, Tile);
+	return UnitState.TileLocation;
 }
 
-function ComputeCandidates(XComGameState_Unit Shooter, XComGameState_Unit Target, out array<TTile> OutCandidates)
+function int GetPuckYawOffset()
 {
-	class'SPA_TileHelper'.static.GetJusticeCandidates(Shooter, OutCandidates);
+	return class'SPA_Defaults'.default.JusticePuckYawOffset;
+}
+
+function bool ComputeDefaultTile(out TTile Tile)
+{
+	return class'SPA_TileHelper'.static.GetJusticeDefaultTile(UnitState, TargetState, Tile);
+}
+
+function ComputeCandidates(out array<TTile> OutCandidates)
+{
+	class'SPA_TileHelper'.static.GetJusticeCandidates(UnitState, OutCandidates);
 }

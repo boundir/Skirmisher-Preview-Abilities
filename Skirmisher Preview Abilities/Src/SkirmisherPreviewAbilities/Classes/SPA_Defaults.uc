@@ -4,8 +4,6 @@ var config int Version;
 var config name JusticeMode;
 var config name WrathMode;
 
-var config bool ShowAbilityIcon;
-
 var config string JusticePuckMesh;
 var config string WrathPuckMesh;
 
